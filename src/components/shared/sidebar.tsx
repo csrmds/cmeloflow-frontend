@@ -15,6 +15,7 @@ import {
   Users,
   Calendar,
   MessageSquare,
+  MessageCircle,
   FileText,
   ShoppingCart,
 } from "lucide-react";
@@ -110,6 +111,12 @@ const adminNav: NavItem[] = [
     href: "/admin/workflow",
     icon: Workflow,
     match: (p) => p.startsWith("/admin/workflow"),
+  },
+  {
+    label: "WhatsApp",
+    href: "/admin/whatsapp",
+    icon: MessageCircle,
+    match: (p) => p.startsWith("/admin/whatsapp"),
   },
 ];
 

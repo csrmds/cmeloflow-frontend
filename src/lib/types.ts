@@ -320,3 +320,34 @@ export interface MessageTemplate {
 	variables: number;
 	rejected_reason: string | null;
 }
+
+
+// WhatsApp (onboarding Embedded Signup / coexistência)
+export type WhatsappAccountStatus = "pending_link" | "active" | "disconnected" | "error";
+
+export interface WhatsappPhoneNumber {
+	id: number;
+	account_id: number;
+	phone_number_id: string;
+	display_phone_number: string | null;
+	verified_name: string | null;
+	platform_type: string | null;
+	is_on_biz_app: number | boolean | null;
+	code_verification_status: string | null;
+	client_phone_id: number | null;
+}
+
+export interface WhatsappAccount {
+	id: number;
+	client_id: number | null;
+	client_name: string | null;
+	waba_id: string;
+	owner_business_id: string | null;
+	status: WhatsappAccountStatus;
+	last_error: string | null;
+	onboarded_at: string | null;
+	linked_at: string | null;
+	created_at: string | null;
+	updated_at: string | null;
+	phones: WhatsappPhoneNumber[];
+}
